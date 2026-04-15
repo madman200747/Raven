@@ -145,7 +145,7 @@ public class MixinEntityRenderer {
      * @reason cant be fucked to deal with checking all the thing for night vision
      */
     @Overwrite
-    public void updateLightmap(float partialTicks) {
+    private void updateLightmap(float partialTicks) {
         if (this.lightmapUpdateNeeded) {
             this.mc.mcProfiler.startSection("lightTex");
             World world = this.mc.theWorld;
@@ -261,7 +261,7 @@ public class MixinEntityRenderer {
      * @reason cant be fucked to deal with checking all the thing for night vision
      */
     @Overwrite
-    public float getNightVisionBrightness(EntityLivingBase entitylivingbaseIn, float partialTicks) {
+    private float getNightVisionBrightness(EntityLivingBase entitylivingbaseIn, float partialTicks) {
         if (!mc.thePlayer.isPotionActive(16))
             return 1;
         int i = entitylivingbaseIn.getActivePotionEffect(Potion.nightVision).getDuration();
