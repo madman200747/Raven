@@ -4,12 +4,14 @@ import keystrokesmod.client.main.Raven;
 import keystrokesmod.client.module.Module;
 import keystrokesmod.client.module.modules.movement.KeepSprint;
 import net.minecraft.enchantment.EnchantmentHelper;
-import net.minecraft.entity.*;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.EnumCreatureAttribute;
+import net.minecraft.entity.IEntityMultiPart;
+import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.boss.EntityDragonPart;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
-import net.minecraft.network.play.server.S12PacketEntityVelocity;
 import net.minecraft.potion.Potion;
 import net.minecraft.stats.AchievementList;
 import net.minecraft.stats.StatBase;
@@ -112,16 +114,6 @@ public abstract class MixinEntityPlayer extends EntityLivingBase {
                                 this.setSprinting(false);
                             }
 
-                        }
-
-                        if (p_attackTargetEntityWithCurrentItem_1_ instanceof EntityPlayerMP
-                                && p_attackTargetEntityWithCurrentItem_1_.velocityChanged) {
-                            ((EntityPlayerMP) p_attackTargetEntityWithCurrentItem_1_).playerNetServerHandler
-                                    .sendPacket(new S12PacketEntityVelocity(p_attackTargetEntityWithCurrentItem_1_));
-                            p_attackTargetEntityWithCurrentItem_1_.velocityChanged = false;
-                            p_attackTargetEntityWithCurrentItem_1_.motionX = d0;
-                            p_attackTargetEntityWithCurrentItem_1_.motionY = d1;
-                            p_attackTargetEntityWithCurrentItem_1_.motionZ = d2;
                         }
 
                         if (flag) {

@@ -1,0 +1,21 @@
+{
+    "required": true,
+    "package": "keystrokesmod.client.mixin.mixins",
+    "refmap": "mixins.keystrokesmod.refmap.json",
+    "compatibilityLevel": "JAVA_8",
+    "mixins": [
+        "MixinEntity",
+        "MixinEntityPlayer",
+        "MixinEntityPlayerSP",
+        "MixinEntityRenderer",
+        "MixinFontRenderer",
+        "MixinGuiMainMenu",
+        "MixinGuiUtilRenderComponents",
+        "MixinMinecraft",
+        "MixinNetworkManager",
+        "MixinEntityLivingBase"
+    ],
+    "client": [
+        "IMinecraft"
+    ]
+}

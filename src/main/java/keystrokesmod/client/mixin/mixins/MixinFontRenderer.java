@@ -18,14 +18,14 @@ public class MixinFontRenderer {
     private void renderStringAtPos(String p_renderStringAtPos_1_, boolean p_renderStringAtPos_2_, CallbackInfo ci) {
         Module nameHider = Raven.moduleManager.getModuleByClazz(NameHider.class);
         if ((nameHider != null) && nameHider.isEnabled())
-			p_renderStringAtPos_1_ = NameHider.format(p_renderStringAtPos_1_);
+            p_renderStringAtPos_1_ = NameHider.format(p_renderStringAtPos_1_);
     }
 
     @Inject(method = "getStringWidth", at = @At("HEAD"))
-    public void getStringWidth(String p_getStringWidth_1_, CallbackInfoReturnable<Integer> cir) {
+    private void getStringWidth(String p_getStringWidth_1_, CallbackInfoReturnable<Integer> cir) {
         Module nameHider = Raven.moduleManager.getModuleByClazz(NameHider.class);
         if ((nameHider != null) && nameHider.isEnabled())
-			p_getStringWidth_1_ = NameHider.format(p_getStringWidth_1_);
+            p_getStringWidth_1_ = NameHider.format(p_getStringWidth_1_);
     }
 
 }
